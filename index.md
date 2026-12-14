@@ -9,7 +9,6 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
   <div class="landing">
     <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
-        {% include field.html %}
         <h1 id="hero-title">Justin Oblak</h1>
         <p>Head of Global Infrastructure at Rippling</p>
         <div class="contact">
@@ -23,7 +22,6 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
           <div class="terminal">
             <div class="tagline" hidden aria-label="I build systems that expect failure.">
               <span aria-hidden="true">I build systems<br>that expect failure.</span>
-              {% include traces.html %}
             </div>
             <div class="editor">
               <div class="file"><a href="{{ '/proofs/Oblak.lean' | relative_url }}">Oblak.lean</a><span>Lean 4 replay</span></div>
