@@ -26,33 +26,7 @@
     return [first,row[pick(row.length)]];
   }));
   const remaining = solid.filter(v => !cut.has(v));
-  // The three_can_break witness in Oblak.lean, using zero-based coordinates.
-  const clustered = solid.filter(v => !example.includes(v));
   const count = solid.length;
-  // Each experiment starts with a healthy fleet. Reserve x=13 for O-only copies.
-  const tests = [
-    ['Break it'],
-    ['Add a fourth copy', 'One pixel disappears.',
-     'Start with all 950 servers online. Take down the three that hold the first pixel in row five of O.'],
-    ['Take the fourth offline', 'The same three failures leave both letters intact.',
-     'Add a fourth copy of each vulnerable pixel before the test. With 50 extra servers, both letters survive any three failures per row.'],
-    ['Reset', 'The fourth failure erases the pixel.',
-     'All four servers that held this pixel are offline. If they share a rack, one power failure can do this.']
-  ];
-  let trial = 0;
-  function showCopies() {
-    const servers = example.map(v => v.x);
-    if (trial >= 2) servers.push(13);
-    const failed = trial === 3 ? 4 : 3;
-    $('copies').replaceChildren(...servers.map((x,i) => {
-      const node = document.createElement('span');
-      node.className = i < failed ? 'down' : 'live';
-      node.textContent = 'x=' + x;
-      return node;
-    }));
-    return servers.length > failed;
-  }
-
   const replay = JSON.parse($('replay').textContent);
   const steps = [
     ['Can a server fail without erasing a pixel?', 'Imagine 950 servers storing my initials. Each holds one lit pixel of J and one of O.', 7200],
@@ -134,8 +108,7 @@
     }
     return new Float32Array(samples);
   }
-  let hasCopy = true;
-  const intact = surface(solid), damaged = surface(remaining), incomplete = surface(clustered);
+  const intact = surface(solid), damaged = surface(remaining);
   const cols = 144, rows = 56;
   const depths = new Float32Array(cols*rows);
   const ink = new Int8Array(cols*rows);
@@ -281,34 +254,42 @@
       }
       case 4: xray(t); break;
       case 5:
-        project(trial ? intact : damaged, -.68*(1-f), .2*(1-f), 480-233*f, 27+2*f);
-        if (t >= .4) project(trial ? (hasCopy ? intact : incomplete) : damaged, quarter, 0, 713, 29);
-        if (trial) {
-          // Outline the selected pixel at column zero, row five in the side view.
-          ctx.strokeStyle = hasCopy ? '#ffffff' : '#ff7658';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(713-6*29-15,310-4*29-15,30,30);
-        }
+        project(damaged, -.68*(1-f), .2*(1-f), 480-233*f, 27+2*f);
+        if (t >= .4) project(damaged, quarter, 0, 713, 29);
         break;
     }
   }
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Shift only the grid. The proof and its projected coordinates stay fixed.
+  const workspace = viewer.querySelector('.workspace');
+  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+  workspace.addEventListener('pointermove', event => {
+    if (reduced.matches || !pointer.matches) return;
+    const rect = workspace.getBoundingClientRect();
+    const dx = (event.clientX - rect.left) / rect.width - .5;
+    const dy = (event.clientY - rect.top) / rect.height - .5;
+    workspace.style.setProperty('--dx', dx * 28 + 'px');
+    workspace.style.setProperty('--dy', dy * 20 + 'px');
+  });
+  workspace.addEventListener('pointerleave', () => {
+    workspace.style.removeProperty('--dx');
+    workspace.style.removeProperty('--dy');
+  });
+
   let step = 0, elapsed = 0, playing = !reduced.matches, frame, last, visible = false;
   const finished = () => step === steps.length-1 && elapsed >= steps[step][2];
   function update() {
     cancelAnimationFrame(frame);
     const [claim, description, duration] = steps[step];
-    viewer.classList.toggle('resolved', finished());
-    viewer.querySelector('.tagline').hidden = !finished() || trial > 0;
-    $('test').hidden = trial === 0;
-    if (trial) hasCopy = showCopies();
+    const done = finished();
+    viewer.classList.toggle('resolved', done);
+    viewer.classList.toggle('playing', visible && playing);
+    viewer.querySelector('.tagline').hidden = !done;
     $('previous').disabled = step === 0;
-    const [action, result, detail] = tests[trial];
-    $('skip').textContent = finished() ? action : 'Skip';
-    $('claim').textContent = result || claim;
-    $('explanation').textContent = detail || description;
-    $('motion').textContent = finished() ? 'Replay' : playing ? 'Pause' : 'Play';
+    $('claim').textContent = claim;
+    $('explanation').textContent = description;
+    $('motion').textContent = done ? 'Replay' : playing ? 'Pause' : 'Play';
     draw(elapsed/duration);
     last = performance.now();
     if (visible && playing) frame = requestAnimationFrame(tick);
@@ -327,16 +308,14 @@
     frame = requestAnimationFrame(tick);
   }
   function go(index, autoplay) {
-    trial = 0;
     step = (index+steps.length)%steps.length;
     playing = autoplay;
     elapsed = playing ? 0 : steps[step][2];
     update();
   }
   $('skip').onclick = () => {
-    if (!finished()) return go(steps.length-1,false);
-    trial = (trial + 1) % tests.length;
-    update();
+    go(steps.length-1,false);
+    $('motion').focus({preventScroll:true});
   };
   $('previous').onclick = () => go(step-1,false);
   $('next').onclick = () => go(step+1,false);
