@@ -27,21 +27,12 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. Based in
         </figcaption>
       </figure>
     </section>
-    <div class="console">
-      <form class="command" hidden>
-        <label for="command">~ $</label>
-        <input id="command" aria-label="Command" placeholder="Type help" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button type="submit" aria-label="Run command">↵</button>
-        <output for="command" role="status"></output>
-      </form>
-      <div class="location">NYC <time id="ny-time"></time></div>
-    </div>
   </div>
 
   <div class="profile">
     <section id="about">
       <h2>About</h2>
-      <p>I started as a founding engineer, building healthcare and financial products from a blank repository. I built HIPAA-compliant marketplaces, worked on real-time card authorization, and helped design the rules engine behind <a id="patents-link" href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
+      <p>I started as a founding engineer, building healthcare and financial products from a blank repository. I built HIPAA-compliant marketplaces, worked on real-time card authorization, and helped design the rules engine behind <a href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
       <p>At Maven Clinic and 1Password, I built and led teams in platform engineering, security, data, infrastructure, and developer experience. Those groups ranged from a dozen people to more than 180. We modernized infrastructure without downtime and supported systems serving over a billion requests a day.</p>
       <p>At Inspiren, I led engineering across AI, data, software, platform, and quality. We deployed machine learning models across tens of thousands of edge devices and built agents that shipped production code.</p>
       <p>Today I lead Global Infrastructure at Rippling, an AI-first company with over $1 billion in annual recurring revenue. My job is to scale the infrastructure behind our products as both our customers and our engineers put AI to work.</p>

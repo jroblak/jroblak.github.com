@@ -183,45 +183,4 @@
       draw();
     }
   };
-
-  const terminal = document.querySelector('.command');
-  const input = terminal.querySelector('input');
-  const output = terminal.querySelector('output');
-  terminal.hidden = false;
-  document.addEventListener('keydown', e => {
-    if (e.key === '/' && document.activeElement !== input && !e.ctrlKey && !e.metaKey) {
-      e.preventDefault();
-      input.focus();
-    }
-    if (e.key === 'Escape') {
-      output.textContent = input.value = '';
-      input.blur();
-    }
-  });
-  terminal.onsubmit = e => {
-    e.preventDefault();
-    const command = input.value.trim().toLowerCase();
-    output.textContent = input.value = '';
-    switch (command) {
-      case 'about':
-      case 'experience': location.hash = command; break;
-      case 'patents': location.assign(document.getElementById('patents-link').href); break;
-      case 'next': select(1); break;
-      case 'turn':
-        play(false);
-        yaw += PI/2;
-        draw();
-        break;
-      case 'pause': play(false); break;
-      case 'play': play(true); break;
-      case 'whoami':
-        select(1-index);
-        play(false);
-        output.textContent = 'Justin Oblak / Head of Global Infrastructure at Rippling'; break;
-      case 'help': output.textContent = 'about, experience, patents, whoami, next, turn, pause, play, clear'; break;
-      case 'clear':
-      case '': break;
-      default: output.textContent = 'Unknown command. Type help.';
-    }
-  };
 })();
