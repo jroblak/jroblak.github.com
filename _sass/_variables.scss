@@ -3,5 +3,6 @@ $ink: #f5f3ed;
 $muted: #a6adab;
 $line: #292e2d;
 $accent: #afff63;
-$sans: "Helvetica Neue", Arial, sans-serif;
-$mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+$display: "Jersey 10", monospace;
+$mono: "Inconsolata", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+$sans: $mono;

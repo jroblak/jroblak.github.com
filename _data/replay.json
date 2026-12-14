@@ -1,0 +1,154 @@
+[
+  {
+    "line": 147,
+    "code": [
+      "def stores (r : Layer) (x z : Nat) : Prop :=",
+      "  x ∈ r.1 ∧ z ∈ r.2",
+      "",
+      "def fleetSize := layers.foldl",
+      "  (fun n r => n + r.1.length * r.2.length) 0",
+      "",
+      "theorem fleet : fleetSize = 950 := by",
+      "  decide"
+    ],
+    "states": {
+      "6": [
+        "fleetSize = 950"
+      ],
+      "7": []
+    }
+  },
+  {
+    "line": 158,
+    "code": [
+      "theorem fleet_risk (k : Nat) (hk : 0 < k) :",
+      "    ∃ N, ∀ n ≥ N, k * 999^n ≤ 1000^n := by",
+      "  have limit := all_healthy_vanishes 999 1",
+      "    (by decide) (by decide)",
+      "  exact limit k hk"
+    ],
+    "states": {
+      "1": [
+        "∃ N, ∀ (n : Nat), n ≥ N → k * 999 ^ n ≤ 1000 ^ n"
+      ],
+      "3": [
+        "∃ N, ∀ (n : Nat), n ≥ N → k * 999 ^ n ≤ 1000 ^ n"
+      ],
+      "4": []
+    }
+  },
+  {
+    "line": 164,
+    "code": [
+      "def readJ (r : Layer) (down : Losses) (x : Nat) :=",
+      "  ∃ z, stores r x z ∧ (x,z) ≠ down.1 ∧ (x,z) ≠ down.2",
+      "",
+      "theorem front {r : Layer} (hr : r ∈ layers)",
+      "    (d : Losses) (x : Nat) :",
+      "    readJ r d x ↔ x ∈ r.1 := by",
+      "  constructor",
+      "  · exact fun ⟨_, ⟨h,_⟩, _⟩ => h",
+      "  intro h",
+      "  have hz := (redundancy r hr).2",
+      "  obtain ⟨z, copy, p, q⟩ := backup hz d.1.2 d.2.2",
+      "  exact ⟨z, ⟨h,copy⟩,",
+      "    fun e => p (congrArg Prod.snd e),",
+      "    fun e => q (congrArg Prod.snd e)⟩"
+    ],
+    "states": {
+      "5": [
+        "readJ r d x ↔ x ∈ r.fst"
+      ],
+      "6": [
+        "readJ r d x → x ∈ r.fst",
+        "x ∈ r.fst → readJ r d x"
+      ],
+      "7": [
+        "x ∈ r.fst → readJ r d x"
+      ],
+      "8": [
+        "readJ r d x"
+      ],
+      "9": [
+        "readJ r d x"
+      ],
+      "10": [
+        "readJ r d x"
+      ],
+      "13": []
+    }
+  },
+  {
+    "line": 179,
+    "code": [
+      "def readO (r : Layer) (down : Losses) (z : Nat) :=",
+      "  ∃ x, stores r x z ∧ (x,z) ≠ down.1 ∧ (x,z) ≠ down.2",
+      "",
+      "theorem side {r : Layer} (hr : r ∈ layers)",
+      "    (d : Losses) (z : Nat) :",
+      "    readO r d z ↔ z ∈ r.2 := by",
+      "  constructor",
+      "  · exact fun ⟨_, ⟨_,h⟩, _⟩ => h",
+      "  intro h",
+      "  have hx := (redundancy r hr).1",
+      "  obtain ⟨x, copy, p, q⟩ := backup hx d.1.1 d.2.1",
+      "  exact ⟨x, ⟨copy,h⟩,",
+      "    fun e => p (congrArg Prod.fst e),",
+      "    fun e => q (congrArg Prod.fst e)⟩"
+    ],
+    "states": {
+      "5": [
+        "readO r d z ↔ z ∈ r.snd"
+      ],
+      "6": [
+        "readO r d z → z ∈ r.snd",
+        "z ∈ r.snd → readO r d z"
+      ],
+      "7": [
+        "z ∈ r.snd → readO r d z"
+      ],
+      "8": [
+        "readO r d z"
+      ],
+      "9": [
+        "readO r d z"
+      ],
+      "10": [
+        "readO r d z"
+      ],
+      "13": []
+    }
+  },
+  {
+    "line": 195,
+    "code": [
+      "theorem initials (r : Layer) (hr : r ∈ layers)",
+      "    (down : Losses) :",
+      "    (∀ x, readJ r down x ↔ x ∈ r.1) ∧",
+      "    (∀ z, readO r down z ↔ z ∈ r.2) := by",
+      "  constructor"
+    ],
+    "states": {
+      "3": [
+        "(∀ (x : Nat), readJ r down x ↔ x ∈ r.fst) ∧ ∀ (z : Nat), readO r down z ↔ z ∈ r.snd"
+      ],
+      "4": [
+        "∀ (x : Nat), readJ r down x ↔ x ∈ r.fst",
+        "∀ (z : Nat), readO r down z ↔ z ∈ r.snd"
+      ]
+    }
+  },
+  {
+    "line": 200,
+    "code": [
+      "  exact front hr down",
+      "  exact side hr down"
+    ],
+    "states": {
+      "0": [
+        "∀ (z : Nat), readO r down z ↔ z ∈ r.snd"
+      ],
+      "1": []
+    }
+  }
+]

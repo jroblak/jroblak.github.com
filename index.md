@@ -2,7 +2,7 @@
 layout: default
 home: true
 title: Justin Oblak | Head of Global Infrastructure at Rippling
-description: Justin Oblak is Head of Global Infrastructure at Rippling. Based in New York. Engineering leadership, infrastructure, and patents.
+description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives in New York.
 ---
 
 <main id="main">
@@ -10,42 +10,86 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. Based in
     <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
         <h1 id="hero-title">Justin Oblak</h1>
-        <p>Head of Global Infrastructure<br>at <strong>Rippling</strong></p>
+        <p>Head of Global Infrastructure at Rippling</p>
         <div class="contact">
           <a href="mailto:{{ site.email }}">Email</a>
           <a href="https://github.com/{{ site.github_username }}">GitHub</a>
           <a href="https://www.linkedin.com/in/justinoblak">LinkedIn</a>
         </div>
       </div>
-      <figure class="viewer" hidden>
-        <canvas tabindex="0" aria-label="3D ASCII sculpture. Drag or use arrow keys to rotate. Space toggles motion."></canvas>
+      <figure class="viewer" hidden aria-label="Lean proof replay">
+        <div class="workspace">
+          <div class="terminal">
+            <div class="tagline" hidden aria-label="I build systems that expect failure."><span aria-hidden="true">I build systems<br>that expect<br>failure.</span></div>
+            <div id="test" hidden>
+              <p>O / row 5 / pixel 1</p>
+              <div id="copies" aria-hidden="true"></div>
+            </div>
+            <div class="editor">
+              <div class="file"><a href="{{ '/proofs/Oblak.lean' | relative_url }}">Oblak.lean</a><span>Lean 4 replay</span></div>
+              <pre id="listing" aria-label="Lean source excerpt"></pre>
+              <div class="state">
+                <span id="goal-label"></span>
+                <div id="goals"></div>
+              </div>
+            </div>
+          </div>
+          <canvas width="960" height="620" aria-hidden="true"></canvas>
+        </div>
         <figcaption>
-          <button type="button" id="previous" aria-label="Previous shape">←</button>
-          <span id="shape" aria-live="polite"></span>
-          <button type="button" id="next" aria-label="Next shape">→</button>
-          <button type="button" id="motion" aria-label="Pause rotation"></button>
+          <div class="readout" aria-live="polite">
+            <strong id="claim"></strong>
+          </div>
+          <p id="explanation"></p>
+          <div class="transport">
+            <button id="previous" aria-label="Previous step">Back</button>
+            <button id="motion">Pause</button>
+            <button id="next" aria-label="Next step">Next</button>
+            <progress id="timeline" aria-label="Replay progress" max="6" value="0"></progress>
+            <button id="skip">Skip</button>
+          </div>
         </figcaption>
       </figure>
+      <script type="application/json" id="layers">{{ site.data.initials | jsonify }}</script>
+      <script type="application/json" id="replay">{{ site.data.replay | jsonify }}</script>
     </section>
   </div>
+
+  <details id="proof">
+    <summary>What the proof guarantees</summary>
+    <div class="reasoning">
+      <section>
+        <h2>How likely is at least one failure?</h2>
+        <p>Suppose each server has a 0.1% chance of failing in an hour. Assume the failures are independent. The chance that all <var>n</var> servers stay up for that hour is 0.999<sup>n</sup>.</p>
+        <p>With 950 servers, the chance that at least one fails is 61.3%. With 9,500 servers, it exceeds 99.99%. To find out whether you can still read my initials, you need to know which servers failed.</p>
+      </section>
+      <section>
+        <h2>How many failures can the images survive?</h2>
+        <p>In each row, I pair every lit pixel of J with every lit pixel of O. Each pair gets one server. The shape shows which servers share a pixel. In the narrowest part of J, only three servers hold each pixel of O.</p>
+        <p>I add 50 servers so each of those 50 pixels gets a fourth copy. Lean checks that both images survive any three server failures per row with this change. Four failures can erase a pixel if they take out all four copies.</p>
+        <p>This proof covers reads. It assumes a client can reach every surviving server and trust its data. It says nothing about writes or recovery. A single rack outage can take out four copies if they share a rack.</p>
+      </section>
+    </div>
+    <p class="source">This page replays a proof that Lean 4.12.0 checked. <a href="{{ '/proofs/Oblak.lean' | relative_url }}">Lean source</a></p>
+  </details>
 
   <div class="profile">
     <section id="about">
       <h2>About</h2>
-      <p>I started as a founding engineer, building healthcare and financial products from a blank repository. I built HIPAA-compliant marketplaces, worked on real-time card authorization, and helped design the rules engine behind <a href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
-      <p>At Maven Clinic and 1Password, I built and led teams in platform engineering, security, data, infrastructure, and developer experience. Those groups ranged from a dozen people to more than 180. We modernized infrastructure without downtime and supported systems serving over a billion requests a day.</p>
-      <p>At Inspiren, I led engineering across AI, data, software, platform, and quality. We deployed machine learning models across tens of thousands of edge devices and built agents that shipped production code.</p>
-      <p>Today I lead Global Infrastructure at Rippling, an AI-first company with over $1 billion in annual recurring revenue. My job is to scale the infrastructure behind our products as both our customers and our engineers put AI to work.</p>
+      <p>I started as a founding engineer on healthcare and financial products. I worked on marketplaces that met federal health data privacy and security rules and on software that authorized card payments in real time. I helped design the rules engine behind <a href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
+      <p>At Maven Clinic and 1Password, I built and led teams across platform engineering, security, data, infrastructure, and developer experience. Those teams ranged in size from a dozen people to more than 180. We upgraded infrastructure without downtime. Our systems handled over a billion requests a day.</p>
+      <p>At Inspiren, I led engineering for artificial intelligence, data, software, platform, and quality. We deployed machine learning models on tens of thousands of edge devices. We also built agents that shipped production code.</p>
+      <p>Today I lead Global Infrastructure at Rippling, which has over $1 billion in annual recurring revenue. Rippling builds its products around artificial intelligence. My team scales the infrastructure behind those products as customers and engineers use them more.</p>
     </section>
     <section id="experience">
       <h2>Experience</h2>
       <ol class="history">
         <li><strong>Rippling</strong><span>Present</span>Head of Global Infrastructure</li>
-        <li><strong>Inspiren</strong><span>2026</span>VP, Engineering</li>
-        <li><strong>1Password</strong><span>2022 – 2025</span>Senior Director, Engineering</li>
-        <li><strong>Maven Clinic</strong><span>2020 – 2022</span>VP, Engineering</li>
-        <li><strong>Teampay</strong><span>2016 – 2020</span>VP, Product &amp; Engineering</li>
-        <li><strong>SingleCare</strong><span>2015 – 2016</span>VP, Engineering</li>
+        <li><strong>Inspiren</strong><span>2026</span>Vice President, Engineering</li>
+        <li><strong>1Password</strong><span>2022 to 2025</span>Senior Director, Engineering</li>
+        <li><strong>Maven Clinic</strong><span>2020 to 2022</span>Vice President, Engineering</li>
+        <li><strong>Teampay</strong><span>2016 to 2020</span>Vice President, Product &amp; Engineering</li>
+        <li><strong>SingleCare</strong><span>2015 to 2016</span>Vice President, Engineering</li>
       </ol>
     </section>
   </div>
