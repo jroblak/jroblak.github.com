@@ -245,10 +245,13 @@ button:disabled { cursor: default; color: $muted; }
 
 .history strong { font-weight: 400; color: $ink; font-size: 1.2rem; }
 .history span { grid-row: span 2; font: .8rem/2 $mono; }
-.history li:first-child span { color: $accent; }
+.history li[aria-current="true"] { color: $ink; font-size: 1.05rem; }
+.history li[aria-current="true"] strong { color: $accent; font-size: 1.45rem; }
+.history li[aria-current="true"] span { align-self: center; grid-row: auto; color: $accent; }
+.history li[aria-current="true"] div { grid-column: 1 / -1; }
 
 @media (hover: hover) and (pointer: fine) {
-  .history li:hover { color: #c9d7d5; }
+  .history li:not([aria-current]):hover { color: #c9d7d5; }
   @media (prefers-reduced-motion: no-preference) {
     .history li { transition: color .22s ease; }
     .workspace::before {
