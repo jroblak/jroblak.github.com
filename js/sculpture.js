@@ -10,7 +10,9 @@
   const layers = JSON.parse($('layers').textContent);
   const solid = layers.flatMap(([xs,zs], y) =>
     xs.flatMap(x => zs.map(z => ({x,y,z}))));
-  // Two distinct addresses per logical row, sampled without replacement.
+  // Trace the three copies used in three_can_break, then fail two of them.
+  const example = solid.filter(v => v.y === 4 && v.z === 0);
+  // Sample two distinct addresses in every other row.
   // Keep the seed fixed so pausing and replaying show the same test.
   let seed = 950;
   function pick(n) {
@@ -18,13 +20,14 @@
     return Math.floor(seed / 2147483647 * n);
   }
   const cut = new Set(layers.flatMap((_,y) => {
+    if (y === example[0].y) return example.slice(0,2);
     const row = solid.filter(v => v.y === y);
     const first = row.splice(pick(row.length),1)[0];
     return [first,row[pick(row.length)]];
   }));
   const remaining = solid.filter(v => !cut.has(v));
   // The three_can_break witness in Oblak.lean, using zero-based coordinates.
-  const clustered = solid.filter(v => !(v.y === 4 && v.z === 0));
+  const clustered = solid.filter(v => !example.includes(v));
   const count = solid.length;
   // Each experiment starts with a healthy fleet. Reserve x=13 for O-only copies.
   const tests = [
@@ -38,7 +41,7 @@
   ];
   let trial = 0;
   function showCopies() {
-    const servers = [...layers[4][0]];
+    const servers = example.map(v => v.x);
     if (trial >= 2) servers.push(13);
     const failed = trial === 3 ? 4 : 3;
     $('copies').replaceChildren(...servers.map((x,i) => {
@@ -54,9 +57,9 @@
   const steps = [
     ['Can a server fail without erasing a pixel?', 'Imagine 950 servers storing my initials. Each holds one lit pixel of J and one of O.', 7200],
     ['What are the odds of a failure?', 'Give each server an independent 0.1% chance of failing this hour. The chance that at least one fails is 61.3%.', 8000],
-    ['Look at J head on.', 'Each line of servers behind a pixel holds copies of that pixel. You can read it if one server answers.', 8900],
-    ['Turn the servers 90 degrees to read O.', 'Each line now holds copies of a pixel of O. The shortest line has three servers.', 8900],
-    ['Take two servers offline in each row.', 'Each red cross marks a failed server. Across 17 rows, 34 servers have failed.', 6500],
+    ['Watch the three blue servers.', 'Each one stores a different pixel of J. All three also store the same pixel of O.', 8900],
+    ['The same three servers line up behind one pixel of O.', 'Two of them fail. The third still has a copy, so the pixel stays lit.', 8900],
+    ['Now take two servers offline in every row.', 'The red crosses mark 34 failures across 17 rows. Every lit pixel in both letters started with at least three copies.', 6500],
     ['Both letters survived these 34 failures.', 'Lean proves that you can read every pixel if at most two servers fail in each row.', 5600]
   ];
 
@@ -181,7 +184,7 @@
       const d = z*c-x*s;
       const depth = d*a-y*b;
       const scale = 24*42/(42-depth);
-      return {x:480+(x*c+z*s)*scale, y:310+(y*a+d*b)*scale,
+      return {x:480+130*(1-ease(t))+(x*c+z*s)*scale, y:310+(y*a+d*b)*scale,
               depth, down:cut.has(v)};
     }).sort((p,q) => p.depth-q.depth);
     for (const p of projected) {
@@ -213,6 +216,48 @@
 
   const quarter = Math.PI/2;
   const ease = t => (1-Math.cos(Math.PI*Math.min(1,t*1.7)))/2;
+  // Project the same three addresses as the solid, even when other servers
+  // obscure them. In the side view their screen coordinates coincide.
+  function traceCopies(yaw, tilt, center, scale, progress) {
+    const blue = '#77dfff';
+    const hits = example.map(v => {
+      const x = v.x-6, z = v.z-6;
+      const depth = z*Math.cos(yaw)-x*Math.sin(yaw);
+      return [center+(x*Math.cos(yaw)+z*Math.sin(yaw))*scale,
+        310+((v.y-8)*Math.cos(tilt)+depth*Math.sin(tilt))*scale];
+    });
+    ctx.save();
+    for (const [x,y] of hits) {
+      ctx.fillStyle = '#090b0b';
+      ctx.fillRect(x-scale/2,y-scale/2,scale,scale);
+      ctx.fillStyle = blue;
+      ctx.fillRect(x-scale*.42,y-scale*.42,scale*.84,scale*.84);
+    }
+    if (progress >= .6) {
+      const [x,y] = hits[0];
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(320,y);
+      ctx.lineTo(252,246);
+      ctx.stroke();
+      ctx.font = '32px monospace';
+      let live = 0;
+      example.forEach((server,i) => {
+        const failed = cut.has(server) && progress >= .72+i*.1;
+        if (!failed) live++;
+        const cx = 84+i*84;
+        ctx.strokeStyle = ctx.fillStyle = failed ? '#ff8066' : blue;
+        ctx.strokeRect(cx-33,246,66,66);
+        ctx.fillText(failed ? '×' : '+',cx,279);
+      });
+      ctx.fillStyle = blue;
+      ctx.fillText(live === 1 ? '1 copy' : live+' copies',168,357);
+    }
+    ctx.restore();
+  }
+
   function draw(t) {
     typeSource(t);
     $('timeline').value = step+t;
@@ -223,8 +268,17 @@
     switch (step) {
       case 0: project(intact, .65+.18*t, .32, 480, 27); break;
       case 1: probability(t); break;
-      case 2: project(intact, .83*(1-f), .32*(1-f), 480, 27+6*f); break;
-      case 3: project(intact, quarter*f, .26*Math.sin(Math.PI*f),480,33-6*Math.sin(Math.PI*f)); break;
+      case 2:
+      case 3: {
+        const front = step === 2;
+        const yaw = front ? .83*(1-f) : quarter*f;
+        const tilt = front ? .32*(1-f) : .26*Math.sin(Math.PI*f);
+        const center = front ? 480 : 480+130*f;
+        const scale = front ? 27+6*f : 33-6*Math.sin(Math.PI*f);
+        project(intact, yaw, tilt, center, scale);
+        traceCopies(yaw, tilt, center, scale, front ? 0 : t);
+        break;
+      }
       case 4: xray(t); break;
       case 5:
         project(trial ? intact : damaged, -.68*(1-f), .2*(1-f), 480-233*f, 27+2*f);

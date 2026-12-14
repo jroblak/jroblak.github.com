@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Jersey 10";
-  src: url("../fonts/jersey-10.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Chakra Petch";
+  src: url("../fonts/chakra-petch.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 @font-face {
@@ -45,7 +45,7 @@ img { max-width: 100%; height: auto; }
 .landing { display: grid; align-items: center; min-height: 100svh; padding: 3rem 0; }
 .hero { min-width: 0; }
 .intro { display: grid; grid-template-columns: 1fr auto; align-items: center; font-family: $mono; }
-.hero h1 { margin: 0; font-size: clamp(3rem, 5vw, 5rem); line-height: 1.1; font-family: $display; font-weight: 400; }
+.hero h1 { margin: 0; font-size: clamp(2.15rem, 4vw, 3.9rem); line-height: 1.1; font-family: $display; font-weight: 500; letter-spacing: -.04em; }
 .intro p { margin: .65rem 0 0; font-size: clamp(.9rem, 1.25vw, 1.1rem); color: $muted; letter-spacing: 0; }
 .intro strong { color: $ink; font-weight: normal; }
 .contact { grid-area: 1 / 2 / 3; }
@@ -54,7 +54,7 @@ img { max-width: 100%; height: auto; }
 .viewer canvas { display: block; width: 100%; }
 .terminal { display: grid; min-width: 0; align-items: center; }
 .terminal > * { grid-area: 1 / 1; }
-.tagline { font: 400 clamp(2rem, 5.85vw, 5.25rem)/.92 $display; }
+.tagline { font: 500 clamp(1.9rem, 4.9vw, 4.4rem)/1.05 $display; letter-spacing: -.045em; }
 .tagline span { display: inline-block; }
 #test { color: $muted; }
 #copies { display: flex; gap: 3%; }
@@ -144,7 +144,7 @@ button:disabled { cursor: default; color: $muted; }
   .viewer canvas { max-width: 360px; }
   .viewer figcaption { margin-top: .5rem; }
   .terminal { width: 100%; }
-  .tagline { font-size: clamp(2rem, 12vw, 4rem); }
+  .tagline { font-size: clamp(2rem, 10.5vw, 4rem); }
   .editor { width: 100%; font-size: .82rem; margin-top: 1rem; }
   #listing { height: 9.5em; margin: .65rem 0; }
   .state { min-height: 6em; }

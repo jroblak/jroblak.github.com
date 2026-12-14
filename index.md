@@ -65,8 +65,8 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
       </section>
       <section>
         <h2>How many failures can the images survive?</h2>
-        <p>In each row, I pair every lit pixel of J with every lit pixel of O. Each pair gets one server. The shape shows which servers share a pixel. In the narrowest part of J, only three servers hold each pixel of O.</p>
-        <p>I add 50 servers so each of those 50 pixels gets a fourth copy. Lean checks that both images survive any three server failures per row with this change. Four failures can erase a pixel if they take out all four copies.</p>
+        <p>In each row, I pair every lit pixel of J with every lit pixel of O. Each pair gets one server. Look at the fifth row of J. Its stem is three pixels wide. Each of those three pixels pairs with the leftmost pixel of O, so three servers hold that same O pixel. If two fail, the third still has a copy.</p>
+        <p>Exactly 50 pixels of O have only three copies. I add one server for each of them. Lean checks that both images survive any three server failures per row with this change. Four failures can erase a pixel if they take out all four copies.</p>
         <p>This proof covers reads. It assumes a client can reach every surviving server and trust its data. It says nothing about writes or recovery. A single rack outage can take out four copies if they share a rack.</p>
       </section>
     </div>
