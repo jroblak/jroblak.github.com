@@ -74,10 +74,12 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
   <div class="profile">
     <section id="about">
       <h2>About</h2>
-      <p>I started as a founding engineer on healthcare and financial products. I worked on marketplaces that met federal health data privacy and security rules and on software that authorized card payments in real time. I helped design the rules engine behind <a href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
-      <p>At Maven Clinic and 1Password, I built and led teams across platform engineering, security, data, infrastructure, and developer experience. Those teams ranged in size from a dozen people to more than 180. We upgraded infrastructure without downtime. Our systems handled over a billion requests a day.</p>
-      <p>At Inspiren, I led engineering for artificial intelligence, data, software, platform, and quality. We deployed machine learning models on tens of thousands of edge devices. We also built agents that shipped production code.</p>
-      <p>Today I lead Global Infrastructure at Rippling, which has over $1 billion in annual recurring revenue. Rippling builds its products around artificial intelligence. My team scales the infrastructure behind those products as customers and engineers use them more.</p>
+      <p>I started as a founding engineer. At SingleCare, I built a HIPAA-compliant healthcare marketplace from scratch. At Teampay, I led product and engineering. We built a real-time card authorization system that enforced each company's spending policies at the point of purchase. I helped design the purchasing rules engine. Our work on that engine and on managing purchase requests through plain text messages led to <a href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
+      <p>At Maven Clinic and 1Password, I built and led engineering organizations ranging from a dozen people to more than 180. My teams owned platform engineering, security, data, infrastructure, and developer experience.</p>
+      <p>I build top-tier teams by giving engineers responsibility for both designing systems and running them in production. We modernized critical infrastructure without downtime and supported systems that served more than a billion requests a day. I also led changes to how engineering teams shipped software, with the goal of making frequent releases safe at that scale.</p>
+      <p>At Inspiren, I led engineering across AI and machine learning, data, software, platform, and quality. We deployed models that ran directly on tens of thousands of edge devices to reduce the workload on caregivers.</p>
+      <p>I led the adoption of AI across engineering. We built coding agents that shipped production code and made them part of our development workflow. Engineering productivity rose fivefold while software quality held steady. Inspiren ranked among the top companies for AI usage in one of our investors' portfolios.</p>
+      <p>Today I lead Global Infrastructure at Rippling, an AI-first company with over $1 billion in annual recurring revenue. My team scales the infrastructure behind payroll, benefits, and device management worldwide. We also support the growing AI workloads of our customers and our own engineering teams.</p>
     </section>
     <section id="experience">
       <h2>Experience</h2>
