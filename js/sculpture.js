@@ -82,7 +82,7 @@
 
   // Sample each exposed cube face on a dense lattice. Clip hidden surfaces
   // using one depth value per ASCII cell, including during the quarter turn.
-  const lime = '#afff63';
+  const amber = '#ffb559';
   function surface(voxels) {
     const key = (x,y,z) => x + 32*y + 1024*z;
     const occupied = new Set(voxels.map(v => key(v.x,v.y,v.z)));
@@ -113,7 +113,7 @@
   const depths = new Float32Array(cols*rows);
   const ink = new Int8Array(cols*rows);
   const ramp = ':-=+*ox%#@';
-  const colors = Array.from(ramp, (_,i) => 'rgb('+[52+14*i,130+14*i,38+9*i].join(',')+')');
+  const colors = Array.from(ramp, (_,i) => 'rgb('+[184+8*i,68+15*i,23+9*i].join(',')+')');
 
   function project(points, yaw, tilt, center, scale) {
     const c = Math.cos(yaw), s = Math.sin(yaw);
@@ -163,14 +163,14 @@
     for (const p of projected) {
       if (p.down) continue;
       ctx.globalAlpha = .35+.025*p.depth;
-      ctx.fillStyle = lime;
+      ctx.fillStyle = amber;
       ctx.font = '18px monospace';
       ctx.fillText('+',p.x,p.y);
     }
     ctx.globalAlpha = 1;
     for (const p of projected) {
       if (!p.down) continue;
-      ctx.fillStyle = p.depth < 0 ? '#e15543' : '#ff8969';
+      ctx.fillStyle = p.depth < 0 ? '#ff3762' : '#ff7198';
       ctx.font = 'bold '+(28+p.depth)+'px monospace';
       ctx.fillText('×',p.x,p.y);
     }
@@ -179,7 +179,7 @@
   function probability(t) {
     const n = Math.round(count ** Math.min(1,t*1.5));
     const percent = (100*(1-.999**n)).toFixed(1);
-    ctx.fillStyle = lime;
+    ctx.fillStyle = amber;
     ctx.font = 'bold 18px monospace';
     for (let i = 0; i < n; i++)
       ctx.fillText('+', 110+i%38*20, 55+Math.floor(i/38)*19);

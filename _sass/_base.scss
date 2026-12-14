@@ -59,8 +59,45 @@ img { max-width: 100%; height: auto; }
 
 .landing { display: grid; align-items: center; min-height: 100svh; padding: 3rem 0; }
 .hero { min-width: 0; }
-.intro { display: grid; grid-template-columns: 1fr auto; align-items: center; font-family: $mono; }
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-family: $mono;
+}
+.intro::before, .field {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+}
+.intro::before {
+  content: "";
+  height: 32rem;
+  top: -17rem;
+  background: radial-gradient(ellipse 48% 48% at 60% 55%, #c2552170, transparent);
+}
+.field {
+  top: calc(50% - 10.5rem);
+  height: 21rem;
+  stroke: #ff9c54;
+  stroke-width: .85;
+  mask-image: radial-gradient(ellipse 27% 49% at 57% 48%, #0009, transparent);
+}
 .hero h1 { margin: 0; font-size: clamp(2.15rem, 4vw, 3.9rem); line-height: 1.1; font-family: $display; font-weight: 500; letter-spacing: -.04em; }
+.intro h1::before {
+  content: "";
+  display: inline-block;
+  width: .42em;
+  height: .72em;
+  margin-right: .34em;
+  transform: skewX(-14deg);
+  background: linear-gradient(90deg, $accent 0 54%, transparent 54% 69%, $accent 69%);
+}
 .intro p { margin: .2rem 0 0; font-size: clamp(.9rem, 1.22vw, 1.1rem); color: $muted; letter-spacing: 0; }
 .contact { grid-area: 1 / 2 / 3; }
 .viewer { margin: clamp(1.5rem, 3.4vh, 2.75rem) 0 0; font-family: $mono; }
@@ -73,21 +110,21 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   margin-inline: -3%;
   padding: clamp(1.5rem, 4vh, 3rem) 3%;
-  background: linear-gradient(115deg, rgba(4, 10, 13, .74), rgba(6, 14, 14, .55));
+  background: linear-gradient(115deg, rgba(4, 10, 13, .74), rgba(21, 16, 16, .78));
   box-shadow: inset 0 1px rgba(195, 242, 255, .06), 0 18px 45px -24px #0008;
 }
 .viewer canvas {
   display: block;
   width: 100%;
-  background: radial-gradient(ellipse, rgba(131, 245, 105, .075), transparent 70%);
+  background: radial-gradient(ellipse, rgba(255, 140, 52, .09), transparent 70%);
 }
 .workspace::before {
   content: "";
   position: absolute;
   inset: 0 0 0 46%;
   z-index: -1;
-  background-image: linear-gradient(#9cd9bd15 1px, transparent 1px),
-                    linear-gradient(90deg, #9cd9bd15 1px, transparent 1px);
+  background-image: linear-gradient(#ffbc7617 1px, transparent 1px),
+                    linear-gradient(90deg, #ffbc7617 1px, transparent 1px);
   background-size: 32px 32px;
   background-position: center;
   mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
@@ -97,6 +134,41 @@ img { max-width: 100%; height: auto; }
 .terminal > * { grid-area: 1 / 1; }
 .tagline { font: 500 clamp(1.55rem, 2.85vw, 2.55rem)/1.18 $display; letter-spacing: -.03em; }
 .tagline span { display: inline-block; }
+.traces { display: none; }
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .traces {
+    display: block;
+    width: 8em;
+    margin-top: .72em;
+    stroke: #ffaf624a;
+    stroke-width: 1.4;
+  }
+  .signals {
+    stroke: $accent;
+    stroke-width: 2.4;
+    stroke-dasharray: 6 110;
+    filter: drop-shadow(0 0 3px #ff8c33aa);
+  }
+  .signals use { animation: transmit 5.6s linear 1s infinite both; }
+  .signals use:first-child { animation-name: drop-early; }
+  .signals use:last-child { animation-name: drop-late; }
+  @keyframes transmit {
+    0% { stroke-dashoffset: 6; }
+    78%, 100% { stroke-dashoffset: -101; }
+  }
+  @keyframes drop-early {
+    0% { stroke-dashoffset: 6; }
+    29% { opacity: 1; }
+    37% { opacity: 0; stroke-dashoffset: -44; }
+    100% { opacity: 0; }
+  }
+  @keyframes drop-late {
+    0% { stroke-dashoffset: 6; }
+    43% { opacity: 1; }
+    51% { opacity: 0; stroke-dashoffset: -63; }
+    100% { opacity: 0; }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .workspace::before {
     animation: grid-drift 24s ease-in-out infinite alternate paused;
@@ -108,7 +180,7 @@ img { max-width: 100%; height: auto; }
   .resolved .tagline span { animation: resolve .85s ease-out both; }
   @keyframes resolve {
     0% { clip-path: inset(0 0 100% 0); text-shadow: 8px -2px #ff7658; }
-    55% { clip-path: inset(0 0 25% 0); text-shadow: -4px 0 #85ed58; }
+    55% { clip-path: inset(0 0 25% 0); text-shadow: -4px 0 #ffb559; }
     100% { clip-path: inset(0); text-shadow: none; }
   }
 }
@@ -124,8 +196,8 @@ img { max-width: 100%; height: auto; }
 #listing { margin: 1rem 0; font: inherit; line-height: 1.55; height: 14em; overflow: auto; scrollbar-width: none; }
 #listing div { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 4ch; position: relative; min-height: 1.55em; }
 #listing div::before { content: attr(data-line); color: #787e80; position: absolute; left: 0; font-size: .9em; }
-#listing b { font-weight: 400; color: #b7a0ff; }
-#listing i { font-style: normal; color: #88d6ef; }
+#listing b { font-weight: 400; color: #ffa978; }
+#listing i { font-style: normal; color: #78e0f6; }
 #listing .typing::after { content: ""; display: inline-block; width: .55em; height: 1em; vertical-align: text-bottom; background: $accent; }
 .state { border-top: 1px solid $line; padding-top: .85rem; line-height: 1.5; min-height: 6.2em; }
 #goal-label { color: $accent; font-size: .8rem; }
@@ -173,14 +245,14 @@ button:disabled { cursor: default; color: $muted; }
   .profile::before {
     background:
       radial-gradient(ellipse 65% 80% at 2% 30%, #19303a, transparent),
-      radial-gradient(ellipse 60% 78% at 97% 75%, #162d26, transparent);
+      radial-gradient(ellipse 60% 78% at 97% 75%, #452620, transparent);
     opacity: .72;
   }
   .profile::after {
     background:
       url("../img/grain.svg"),
       repeating-radial-gradient(ellipse 72% 125% at 100% 117%,
-        transparent 0 13px, #9ce9cd 14px, transparent 15px);
+        transparent 0 13px, #ffc584 14px, transparent 15px);
     opacity: .09;
     mask-image: radial-gradient(ellipse 57% 48% at 100% 70%, black, transparent),
                 radial-gradient(ellipse 34% 45% at 0% 35%, #0009, transparent);
@@ -219,6 +291,7 @@ button:disabled { cursor: default; color: $muted; }
 
 @media (max-width: 900px) {
   .site-shell { width: 92%; }
+  .field { opacity: .58; }
   .profile { gap: 5%; }
 }
 @media (max-width: 760px) {
@@ -226,6 +299,9 @@ button:disabled { cursor: default; color: $muted; }
   .contact { font-size: .9rem; }
   .landing { padding: 1.8rem 0; align-items: start; min-height: auto; }
   .intro { display: block; }
+  .field { opacity: .65; mask-image: linear-gradient(90deg, transparent 69%, #0009 100%); }
+  .field path { transform: scaleX(1.65); }
+  .intro::before { background-position: 25vw 0; background-repeat: no-repeat; }
   .intro p { margin: .15rem 0 0; }
   .viewer { margin-top: .35rem; }
   .workspace { display: flex; flex-direction: column-reverse; padding-block: .75rem 1rem; }
