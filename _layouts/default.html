@@ -3,27 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111411">
+    <meta name="theme-color" content="#090b0b">
     <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
     <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-    <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
     {% if page.noindex %}<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">{% endif %}
-    <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ 'css/main.css?v=20260815-1' | relative_url }}">
+    <link rel="stylesheet" href="{{ 'css/main.css?v=20261213-5' | relative_url }}">
     <link rel="stylesheet" href="{{ 'css/code.css?v=20260815-1' | relative_url }}">
-    {% seo %}
+    {% seo title=false %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Justin Oblak",
       "url": "{{ site.url }}",
-      "jobTitle": "Engineering Executive and AI Leader",
+      "jobTitle": "Head of Global Infrastructure",
+      "worksFor": { "@type": "Organization", "name": "Rippling" },
       "homeLocation": { "@type": "Place", "name": "New York City" },
       "knowsAbout": ["Artificial Intelligence", "Engineering Leadership", "Machine Learning", "Platform Engineering", "Application Security", "Software Architecture"],
       "sameAs": ["https://www.linkedin.com/in/justinoblak", "https://github.com/jroblak", "https://x.com/jroblak"]
@@ -33,37 +29,14 @@
   <body class="{% if page.home %}is-home{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
-      <header class="site-header">
-        <div class="brand-cluster">
-          <a class="wordmark-mark" href="{{ '/' | relative_url }}" data-mark="JO" aria-label="Justin Oblak, home">JO</a>
-          <div class="identity">
-            <a class="identity-name" href="{{ '/' | relative_url }}">Justin Oblak</a>
-            <div class="mode-line" aria-label="Currently: teaching agents to clean up after themselves">
-              <span class="mode-label">CURRENTLY:</span>
-              <span class="status-rotation" aria-hidden="true">
-                <span>teaching agents to clean up after themselves</span>
-                <span>making the complicated thing legible</span>
-                <span>turning prototypes into dependable systems</span>
-                <span>asking whether this really needs another service</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="header-right">
-          <nav aria-label="Primary navigation">
-            <a href="{{ '/#about' | relative_url }}">Readme</a>
-            <a href="{{ '/patents.html' | relative_url }}">Patents</a>
-            <a href="https://www.linkedin.com/in/justinoblak">LinkedIn <span aria-hidden="true">↗</span></a>
-          </nav>
-        </div>
-      </header>
-
-      {% unless page.home %}<main id="main" class="page-content">{% endunless %}
+      {% unless page.home %}<main id="main" class="page-content">
+        <a class="back-home" href="{{ '/' | relative_url }}">← Justin Oblak</a>
+      {% endunless %}
       {{ content }}
       {% unless page.home %}</main>{% endunless %}
 
       <footer class="site-footer">
-        <p>Justin Oblak <span>© <span id="year">2026</span> · Built in New York</span></p>
+        <p>© {{ site.time | date: "%Y" }} Justin Oblak</p>
         <a href="mailto:hello@justinoblak.com">hello@justinoblak.com</a>
         {% if page.cloaking_experiment %}
         <span class="same-color-sample" aria-hidden="true">
@@ -72,7 +45,8 @@
         {% endif %}
       </footer>
     </div>
-    <script src="{{ 'js/main.js' | relative_url }}"></script>
+    <script src="{{ 'js/main.js?v=20261213-5' | relative_url }}"></script>
+    {% if page.home %}<script src="{{ 'js/sculpture.js' | relative_url }}"></script>{% endif %}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-542WQKJJCJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];

@@ -1,29 +1,11 @@
 ---
 layout: post
+title: Short reviews | Justin Oblak
 ---
-{% assign games = site.reviews | where: "type", "game" %}
-{% assign films = site.reviews | where: "type", "film"  %}
-{% assign other = site.reviews | where: "type", "other" %}
-
-<h5>films</h5>
-{% for film in films %}
+<h1>Short reviews</h1>
+{% assign reviews = site.reviews | sort: 'score' | reverse %}
+{% for review in reviews %}
   <div class="post">
-    <a href="{{ film.url }}">{{ film.title }}</a>
-  </div>
-{% endfor %}
-<br/>
-
-<h5>games</h5>
-{% for review in games %}
-  <div class="post">
-    <a href="{{ review.url }}">{{ review.title }}</a>
-  </div>
-{% endfor %}
-<br/>
-
-<h5>other</h5>
-{% for thing in other %}
-  <div class="post">
-    <a href="{{ thing.url }}">{{ thing.title }}</a>
+    <a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a>
   </div>
 {% endfor %}

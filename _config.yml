@@ -4,11 +4,11 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Justin Oblak | AI, engineering & technology leader
+title: Justin Oblak | Head of Global Infrastructure at Rippling
 email: hello@justinoblak.com
 description: >
-  Justin Oblak is a New York-based engineering executive and AI leader building
-  intelligent products, resilient platforms, and high-performing technology organizations.
+  Justin Oblak is Head of Global Infrastructure at Rippling in New York.
+  He leads infrastructure at an AI-first company with over $1 billion in annual recurring revenue.
 keywords: "Justin Oblak, AI leader, artificial intelligence, engineering executive, VP Engineering, agentic AI, AI-native engineering, machine learning, platform engineering, software architecture, application security, New York City"
 baseurl: ""
 url: "https://www.justinoblak.com"
@@ -29,12 +29,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 collections:
-  reviews:
-    output: true
-    sort_by: score
   essays:
-    output: true
-  writeups:
     output: true
   predictions:
     output: true
@@ -47,3 +42,21 @@ highlighter: rouge
 exclude:
   - Gemfile
   - Gemfile.lock
+  # Keep archived posts, indexes and their assets out of the published site.
+  - reviews.md
+  - _reviews
+  - writeups.md
+  - _posts/2017-03-07-hack-the-box-mantis.md
+  - _posts/2017-11-12-hack-the-box-charon.md
+  - _posts/2017-11-19-hack-the-box-holiday.md
+  - _posts/2018-01-12-hack-the-box-jail.md
+  - _posts/2018-12-02-Smashing-AFL.md
+  - _posts/2019-10-01-hack-the-box-smasher2.md
+  - _posts/2020-05-18-northsec-severityhighprotector.md
+  - img/charon
+  - img/holiday
+  - img/jail
+  - img/mantis
+  - img/node
+  - img/sevhighprot.png
+  - img/smasher2

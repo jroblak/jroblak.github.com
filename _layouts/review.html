@@ -1,15 +1,9 @@
 ---
 layout: default
 ---
-<style>
-    footer {
-        border-top: 1px solid #666;
-        padding-top: 20px;
-        margin-top: 20px;
-    }
-</style>
 
-<div id="post-contain">
-    {{ page.score }}/10
-    {{ content }}
-</div>
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  {{ content }}
+  <a href="{{ '/reviews.html' | relative_url }}">← All reviews</a>
+</article>

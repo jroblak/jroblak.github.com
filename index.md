@@ -1,49 +1,61 @@
 ---
 layout: default
 home: true
-title: Justin Oblak — AI, engineering & technology leader
-description: Justin Oblak is a New York-based engineering executive building AI-native products, teams, and platforms—from agentic software delivery to applied machine learning at the edge.
+title: Justin Oblak | Head of Global Infrastructure at Rippling
+description: Justin Oblak is Head of Global Infrastructure at Rippling. Based in New York. Engineering leadership, infrastructure, and patents.
 ---
 
-<main id="main" class="home">
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">I build the systems<br>behind the <em>next shift.</em></h1>
-    <div class="hero-grid">
-      <p class="hero-deck">Engineering executive, builder, and breaker working where artificial intelligence meets strong products, resilient platforms, and ambitious teams.</p>
-      <div class="career-stack" aria-label="Career history">
-        <div class="career-current">
-          <span>Current / 2026—</span>
-          <strong>VP, Engineering · Inspiren</strong>
-          <p>Making care technology more intelligent—and engineering itself more agentic.</p>
+<main id="main">
+  <div class="landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title">Justin Oblak</h1>
+        <p>Head of Global Infrastructure<br>at <strong>Rippling</strong></p>
+        <div class="contact">
+          <a href="mailto:{{ site.email }}">Email</a>
+          <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+          <a href="https://www.linkedin.com/in/justinoblak">LinkedIn</a>
         </div>
-        <ol class="career-history">
-          <li><span>2022—25</span><strong>Senior Director, Engineering</strong><em>1Password</em></li>
-          <li><span>2020—22</span><strong>VP, Engineering</strong><em>Maven Clinic</em></li>
-          <li><span>2016—20</span><strong>VP, Product &amp; Engineering</strong><em>Teampay</em></li>
-          <li><span>2015—16</span><strong>VP, Engineering</strong><em>SingleCare</em></li>
-          <li><span>2012—15</span><strong>SVP, Technology</strong><em>DGDean</em></li>
-        </ol>
       </div>
+      <figure class="viewer" hidden>
+        <canvas tabindex="0" aria-label="3D ASCII sculpture. Drag or use arrow keys to rotate. Space toggles motion."></canvas>
+        <figcaption>
+          <button type="button" id="previous" aria-label="Previous shape">←</button>
+          <span id="shape" aria-live="polite"></span>
+          <button type="button" id="next" aria-label="Next shape">→</button>
+          <button type="button" id="motion" aria-label="Pause rotation"></button>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="console">
+      <form class="command" hidden>
+        <label for="command">~ $</label>
+        <input id="command" aria-label="Command" placeholder="Type help" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" aria-label="Run command">↵</button>
+        <output for="command" role="status"></output>
+      </form>
+      <div class="location">NYC <time id="ny-time"></time></div>
     </div>
-    <a class="scroll-cue" href="#about">Open the readme <span aria-hidden="true">↓</span></a>
-  </section>
+  </div>
 
-  <section id="about" class="about section-grid" aria-labelledby="about-title">
-    <header class="section-label">
-      <span>01</span>
-      <h2 id="about-title">Readme</h2>
-    </header>
-    <div class="story">
-      <p class="story-lead">I’ve spent my career turning emerging technology into dependable systems, and small, determined groups into organizations that can carry them forward.</p>
-
-      <p>I started as a hands-on founding engineer, building healthcare and financial products from a blank repository: HIPAA-compliant marketplaces, real-time card authorization, and rules engines that became patented technology. That early work shaped how I still operate: stay close to the system (and the business), understand the constraints, and make the complicated thing clear enough to build.</p>
-
-      <p>As the scale changed, so did the work. At Maven Clinic and 1Password, I built and led platform, security, data, infrastructure, and developer-experience organizations ranging from a dozen people to more than 180. We modernized critical infrastructure without downtime, supported software serving more than a billion requests a day, and built operating systems for engineering that made reliability, speed, and good judgment repeatable.</p>
-
-      <p>Now my focus is the AI-native company: not AI as a feature bolted onto yesterday’s process, but as a new material for products and for the way teams work. At Inspiren, that means leading engineering across AI/ML, data, software, platform, and quality; deploying intelligence across tens of thousands of edge devices; and building agentic systems that ship production code and reduce the burden on caregivers.</p>
-
-      <p>I’m interested in the point where a promising model becomes a trusted product. That requires more than model performance. It takes strong architecture, security instincts, fast feedback loops, thoughtful teams, and the willingness to redesign the surrounding system.</p>
-
-    </div>
-  </section>
+  <div class="profile">
+    <section id="about">
+      <h2>About</h2>
+      <p>I started as a founding engineer, building healthcare and financial products from a blank repository. I built HIPAA-compliant marketplaces, worked on real-time card authorization, and helped design the rules engine behind <a id="patents-link" href="{{ '/patents.html' | relative_url }}">two patents</a>.</p>
+      <p>At Maven Clinic and 1Password, I built and led teams in platform engineering, security, data, infrastructure, and developer experience. Those groups ranged from a dozen people to more than 180. We modernized infrastructure without downtime and supported systems serving over a billion requests a day.</p>
+      <p>At Inspiren, I led engineering across AI, data, software, platform, and quality. We deployed machine learning models across tens of thousands of edge devices and built agents that shipped production code.</p>
+      <p>Today I lead Global Infrastructure at Rippling, an AI-first company with over $1 billion in annual recurring revenue. My job is to scale the infrastructure behind our products as both our customers and our engineers put AI to work.</p>
+    </section>
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="history">
+        <li><strong>Rippling</strong><span>Present</span>Head of Global Infrastructure</li>
+        <li><strong>Inspiren</strong><span>2026</span>VP, Engineering</li>
+        <li><strong>1Password</strong><span>2022 – 2025</span>Senior Director, Engineering</li>
+        <li><strong>Maven Clinic</strong><span>2020 – 2022</span>VP, Engineering</li>
+        <li><strong>Teampay</strong><span>2016 – 2020</span>VP, Product &amp; Engineering</li>
+        <li><strong>SingleCare</strong><span>2015 – 2016</span>VP, Engineering</li>
+      </ol>
+    </section>
+  </div>
 </main>
