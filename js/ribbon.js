@@ -9,6 +9,23 @@
   const pixels = image.data;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Project the pointer onto the ribbon's two diagonal axes.
+  const desktop = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
+  let targetBend = 0, targetTwist = 0, pull = 0, turn = 0;
+  function release() {
+    targetBend = targetTwist = 0;
+  }
+  window.addEventListener('pointermove', event => {
+    if (reduced.matches || !desktop.matches || event.pointerType !== 'mouse') return;
+    const x = event.clientX / innerWidth - .5;
+    const y = event.clientY / innerHeight - .5;
+    targetBend = (x + y) * .016;
+    targetTwist = (x - y) * .023;
+  });
+  document.documentElement.addEventListener('pointerleave', release);
+  window.addEventListener('blur', release);
+  desktop.addEventListener('change', release);
+
   // Work in diagonal slices. Each pixel in a slice shares the same curvature,
   // signed width and brightness. A change of sign flips the lit edge over.
   const count = 1024;
@@ -17,8 +34,8 @@
 
   function draw(time) {
     const phase = time * Math.PI / 10;
-    const bend = .11 + .021 * Math.cos(phase);
-    const twist = .045 * Math.sin(phase);
+    const bend = .11 + .021 * Math.cos(phase) - pull;
+    const twist = .045 * Math.sin(phase) - turn;
     const breadth = .164 + .025 * Math.cos(phase + 1);
     for (let i = 0; i < slices.length; i += 3) {
       const u = i / slices.length;
@@ -57,7 +74,11 @@
   let frame, previous, elapsed = 0;
   function tick(now) {
     if (now - previous >= 40) {
-      elapsed += Math.min(now - previous, 100);
+      const dt = Math.min(now - previous, 100);
+      const ease = 1 - Math.exp(-dt / 250);
+      pull += (targetBend - pull) * ease;
+      turn += (targetTwist - turn) * ease;
+      elapsed += dt;
       previous = now;
       draw(elapsed / 1000);
     }
@@ -65,6 +86,8 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
+    release();
+    pull = turn = 0;
     if (document.hidden) return;
     draw(elapsed / 1000);
     previous = performance.now();

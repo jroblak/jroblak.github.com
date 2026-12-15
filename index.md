@@ -85,11 +85,11 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
       <h2>Experience</h2>
       <ol class="history">
         <li aria-current="true"><strong>Rippling</strong><span>Present</span><div>Head of Global Infrastructure</div></li>
-        <li><strong>Inspiren</strong><span>2026</span>Vice President, Engineering</li>
-        <li><strong>1Password</strong><span>2022 to 2025</span>Senior Director, Engineering</li>
-        <li><strong>Maven Clinic</strong><span>2020 to 2022</span>Vice President, Engineering</li>
-        <li><strong>Teampay</strong><span>2016 to 2020</span>Vice President, Product &amp; Engineering</li>
-        <li><strong>SingleCare</strong><span>2015 to 2016</span>Vice President, Engineering</li>
+        <li><strong>Inspiren</strong><span>2026</span><div>Vice President, Engineering</div></li>
+        <li><strong>1Password</strong><span>2022 to 2025</span><div>Senior Director, Engineering</div></li>
+        <li><strong>Maven Clinic</strong><span>2020 to 2022</span><div>Vice President, Engineering</div></li>
+        <li><strong>Teampay</strong><span>2016 to 2020</span><div>Vice President, Product &amp; Engineering</div></li>
+        <li><strong>SingleCare</strong><span>2015 to 2016</span><div>Vice President, Engineering</div></li>
       </ol>
     </section>
   </div>
