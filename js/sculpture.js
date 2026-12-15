@@ -37,6 +37,12 @@
     ['Both letters survived these 34 failures.', 'Lean proves that you can read every pixel if at most two servers fail in each row.', 5600]
   ];
 
+  // Jump to the completed state of a step so the code can be read at rest.
+  const chapters = viewer.querySelectorAll('.chapters button');
+  chapters.forEach((button, index) => {
+    button.onclick = () => go(index, false);
+  });
+
   const listing = $('listing');
   const keywords = /\b(theorem|def|by|have|intro|constructor|obtain|exact|decide|fun|Nat|Layer|Address|Prop)\b/g;
   let shown;
@@ -286,7 +292,10 @@
     viewer.classList.toggle('resolved', done);
     viewer.classList.toggle('playing', visible && playing);
     viewer.querySelector('.tagline').hidden = !done;
-    $('previous').disabled = step === 0;
+    chapters.forEach((button, index) => {
+      if (index === step) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
     $('claim').textContent = claim;
     $('explanation').textContent = description;
     $('motion').textContent = done ? 'Replay' : playing ? 'Pause' : 'Play';
@@ -317,8 +326,6 @@
     go(steps.length-1,false);
     $('motion').focus({preventScroll:true});
   };
-  $('previous').onclick = () => go(step-1,false);
-  $('next').onclick = () => go(step+1,false);
   $('motion').onclick = () => {
     if (elapsed >= steps[step][2]) return go(step+1,true);
     playing = !playing;

@@ -9,16 +9,14 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
   <div class="landing">
     <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title">
-          <svg class="monogram" viewBox="0 0 40 44.5" width="40" height="44.5" aria-hidden="true">
-            <path d="M0 10 20 0 28.5 4.25 8.5 14.25ZM11.5 15.75 31.5 5.75 40 10 20 20Z"/>
-            <path transform="matrix(1 .5 0 1 0 12)" d="M0 0H19V19L15 23H4L0 19V11H6V17H13V6H0Z"/>
-            <path transform="matrix(1 -.5 0 1 21 21.5)" fill-rule="evenodd" opacity=".85"
-              d="M3 0H16L19 3V20L16 23H3L0 20V3ZM6 6V17H13V6Z"/>
-          </svg>
-          Justin Oblak
-        </h1>
-        <p>Head of Global Infrastructure at Rippling</p>
+        <svg class="monogram" viewBox="0 0 40 44.5" width="40" height="44.5" aria-hidden="true">
+          <path d="M0 10 20 0 28.5 4.25 8.5 14.25ZM11.5 15.75 31.5 5.75 40 10 20 20Z"/>
+          <path transform="matrix(1 .5 0 1 0 12)" d="M0 0H19V19L15 23H4L0 19V11H6V17H13V6H0Z"/>
+          <path transform="matrix(1 -.5 0 1 21 21.5)" fill-rule="evenodd" opacity=".85"
+            d="M3 0H16L19 3V20L16 23H3L0 20V3ZM6 6V17H13V6Z"/>
+        </svg>
+        <h1 id="hero-title">Justin Oblak</h1>
+        <p>Head of Global Infrastructure at <strong>Rippling</strong></p>
         <div class="contact">
           <a href="mailto:{{ site.email }}">Email</a>
           <a href="https://github.com/{{ site.github_username }}">GitHub</a>
@@ -28,9 +26,7 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
       <figure class="viewer" hidden aria-label="Lean proof replay">
         <div class="workspace">
           <div class="terminal">
-            <div class="tagline" hidden aria-label="I build systems that expect failure.">
-              <span aria-hidden="true">I build systems<br>that expect failure.</span>
-            </div>
+            <p class="tagline" hidden>I build systems<br>that expect failure.</p>
             <div class="editor">
               <div class="file"><a href="{{ '/proofs/Oblak.lean' | relative_url }}">Oblak.lean</a><span>Lean 4 replay</span></div>
               <pre id="listing" aria-label="Lean source excerpt"></pre>
@@ -41,6 +37,14 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
             </div>
           </div>
           <canvas width="960" height="620" aria-hidden="true"></canvas>
+          <div class="chapters" role="group" aria-label="Jump to a proof step">
+            <button><span>01</span> <strong>Fleet</strong> <span>950 servers</span></button>
+            <button><span>02</span> <strong>Risk</strong> <span>One hour</span></button>
+            <button><span>03</span> <strong>Front</strong> <span>Letter J</span></button>
+            <button><span>04</span> <strong>Side</strong> <span>Letter O</span></button>
+            <button><span>05</span> <strong>Outage</strong> <span>34 failures</span></button>
+            <button><span>06</span> <strong>Result</strong> <span>0 pixels lost</span></button>
+          </div>
         </div>
         <figcaption>
           <div class="readout" aria-live="polite">
@@ -48,9 +52,7 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
           </div>
           <p id="explanation"></p>
           <div class="transport">
-            <button id="previous" aria-label="Previous step">Back</button>
             <button id="motion">Pause</button>
-            <button id="next" aria-label="Next step">Next</button>
             <progress id="timeline" aria-label="Replay progress" max="6" value="0"></progress>
             <button id="skip">Skip</button>
           </div>
