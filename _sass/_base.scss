@@ -162,11 +162,8 @@ img { max-width: 100%; height: auto; }
 .resolved #motion { min-width: 0; padding: 0; }
 #skip { text-align: right; padding-right: 0; }
 .editor { min-width: 0; font-family: $mono; letter-spacing: 0; font-size: clamp(.885rem, 1.16vw, .94rem); }
-.file, .readout, .transport { display: flex; align-items: center; gap: 1rem; }
-.file { justify-content: space-between; font-size: .8rem; color: $muted; }
-.file a { color: $ink; text-decoration: none; }
-.file a:hover { color: $accent; }
-#listing { margin: .75rem 0; font: inherit; line-height: 1.5; height: 13.5em; overflow: auto; scrollbar-width: none; }
+.readout, .transport { display: flex; align-items: center; gap: 1rem; }
+#listing { margin: 0 0 .75rem; font: inherit; line-height: 1.5; height: 13.5em; overflow: auto; scrollbar-width: none; }
 #listing div { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 4ch; position: relative; min-height: 1.5em; }
 #listing div::before { content: attr(data-line); color: #787e80; position: absolute; left: 0; font-size: .9em; }
 #listing b { font-weight: 400; color: #ffa978; }
@@ -359,7 +356,7 @@ button:disabled { cursor: default; color: $muted; }
   .chapters span:first-child::after { content: none; }
   .chapters strong { font-weight: 515; }
   .editor { width: 100%; font-size: .84rem; }
-  #listing { height: 9em; margin: .65rem 0; }
+  #listing { height: 9em; margin-bottom: .65rem; }
   .state { min-height: 6em; }
   #timeline { margin: 0; }
   .profile { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }

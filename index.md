@@ -28,7 +28,6 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
           <div class="terminal">
             <p class="tagline" hidden>I build systems<br>that expect failure.</p>
             <div class="editor">
-              <div class="file"><a href="{{ '/proofs/Oblak.lean' | relative_url }}">Oblak.lean</a><span>Lean 4 replay</span></div>
               <pre id="listing" aria-label="Lean source excerpt"></pre>
               <div class="state">
                 <span id="goal-label"></span>
