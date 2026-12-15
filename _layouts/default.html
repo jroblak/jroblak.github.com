@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png?v=amber1' | relative_url }}">
     <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
     {% if page.noindex %}<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">{% endif %}
-    <link rel="stylesheet" href="{{ 'css/main.css?v=20261214-at3' | relative_url }}">
+    <link rel="stylesheet" href="{{ 'css/main.css?v=20261215-r1' | relative_url }}">
     <link rel="stylesheet" href="{{ 'css/code.css?v=20260815-1' | relative_url }}">
     {% seo title=false %}
     <script type="application/ld+json">
@@ -27,6 +27,10 @@
     </script>
   </head>
   <body class="{% if page.home %}is-home{% endif %}">
+    {% if page.home %}
+    <canvas id="ribbon" width="320" height="216" aria-hidden="true"></canvas>
+    <script src="{{ 'js/ribbon.js?v=20261215-r1' | relative_url }}" defer></script>
+    {% endif %}
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       {% unless page.home %}<main id="main" class="page-content">

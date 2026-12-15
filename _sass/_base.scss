@@ -16,21 +16,24 @@ body {
   color: $ink;
   font: 1rem/1.65 $sans;
 }
-// Keep grain behind the text and the fine grid local to the sculpture.
 .is-home {
   overflow-x: clip;
-  background-image: radial-gradient(ellipse 75% 80svh at 10% 10svh, #122025, transparent);
-  background-repeat: no-repeat;
+  background: #100e14;
+}
+#ribbon, .is-home::before {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 .is-home::before {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
   background: url("../img/grain.svg");
-  opacity: .055;
+  opacity: .16;
 }
+#ribbon { z-index: -2; }
 ::selection { background: $accent; color: $paper; }
 a { color: inherit; text-underline-offset: .24em; text-decoration-color: $accent; }
 a:hover { color: $accent; }
@@ -43,7 +46,7 @@ img { max-width: 100%; height: auto; }
   background: $ink;
   color: $paper;
 }
-.skip-link:focus { top: 1rem; }
+.skip-link:focus { top: 1rem; z-index: 1; }
 
 [hidden] { display: none !important; }
 .site-shell { width: 86%; max-width: 1240px; margin: auto; }
@@ -54,9 +57,17 @@ img { max-width: 100%; height: auto; }
 }
 .site-footer { justify-content: space-between; }
 .contact a, .site-footer a { text-decoration: none; padding: .65rem 0; }
-.contact { gap: clamp(1rem, 2.5vw, 2.25rem); }
 .site-footer { border-top: 1px solid $line; padding: 1rem 0; color: $muted; }
 
+// The ribbon stays in the viewport. Shade it beneath the longer text as it scrolls up.
+.is-home .site-shell { position: relative; isolation: isolate; }
+.is-home .site-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: linear-gradient(transparent 54svh, #0b0a12d6 78svh);
+  z-index: -1;
+}
 .landing { display: grid; align-items: center; min-height: 100svh; padding: 3rem 0; }
 .hero { min-width: 0; }
 .intro {
@@ -66,26 +77,6 @@ img { max-width: 100%; height: auto; }
   grid-template-columns: 1fr auto;
   align-items: center;
   font-family: $mono;
-}
-.intro::before, .intro::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 32rem;
-  top: -17rem;
-}
-.intro::before {
-  background: radial-gradient(ellipse 57% 52% at 79% 44%, #a748244f, transparent);
-}
-.intro::after {
-  background: repeating-radial-gradient(ellipse 72% 125% at 95% -32%,
-    transparent 0 13px, #ffc584 14px, transparent 15px);
-  opacity: .085;
-  mask-image: radial-gradient(ellipse 50% 46% at 78% 44%, black, transparent);
 }
 .hero h1 { margin: 0; font-size: clamp(2.15rem, 4vw, 3.9rem); line-height: 1.1; font-family: $display; font-weight: 500; letter-spacing: -.04em; }
 .intro h1::before {
@@ -98,7 +89,18 @@ img { max-width: 100%; height: auto; }
   background: linear-gradient(90deg, $accent 0 54%, transparent 54% 69%, $accent 69%);
 }
 .intro p { margin: .2rem 0 0; font-size: clamp(.9rem, 1.22vw, 1.1rem); color: $muted; letter-spacing: 0; }
-.contact { grid-area: 1 / 2 / 3; }
+.contact { position: relative; grid-area: 1 / 2 / 3; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #0b0a12;
+  box-shadow: 0 0 3rem 2rem #0b0a12;
+  filter: blur(2rem);
+  opacity: .75;
+  pointer-events: none;
+}
 .viewer { margin: clamp(1.5rem, 3.4vh, 2.75rem) 0 0; font-family: $mono; }
 // Extend the proof panel past the text column so its contents align with the name.
 .workspace {
@@ -109,8 +111,19 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   margin-inline: -3%;
   padding: clamp(1.5rem, 4vh, 3rem) 3%;
-  background: linear-gradient(115deg, rgba(4, 10, 13, .74), rgba(21, 16, 16, .78));
+  background: linear-gradient(100deg, #07070ec9 20%, #09090f30 43%, #09090fb5 64%);
   box-shadow: inset 0 1px rgba(195, 242, 255, .06), 0 18px 45px -24px #0008;
+}
+.workspace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #07070eaa 38%, #09090f4d 75%);
+}
+.resolved .workspace::after { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .resolved .workspace::after { transition: opacity 1.2s ease-out; }
 }
 .viewer canvas {
   display: block;
@@ -210,33 +223,6 @@ button:disabled { cursor: default; color: $muted; }
 .source a { color: $ink; }
 
 .profile { display: grid; grid-template-columns: 1fr .9fr; gap: 9%; border-top: 1px solid $line; padding: 3.5rem 0 5rem; }
-// Anchor the light and contour lines to the profile as the proof expands.
-@media (min-width: 761px) {
-  .profile { position: relative; isolation: isolate; }
-  .profile::before, .profile::after {
-    content: "";
-    position: absolute;
-    inset: -4rem calc(50% - 50vw) 0;
-    pointer-events: none;
-    z-index: -1;
-    mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
-  }
-  .profile::before {
-    background:
-      radial-gradient(ellipse 65% 80% at 2% 30%, #19303a, transparent),
-      radial-gradient(ellipse 60% 78% at 97% 75%, #452620, transparent);
-    opacity: .72;
-  }
-  .profile::after {
-    background:
-      url("../img/grain.svg"),
-      repeating-radial-gradient(ellipse 72% 125% at 100% 117%,
-        transparent 0 13px, #ffc584 14px, transparent 15px);
-    opacity: .09;
-    mask-image: radial-gradient(ellipse 57% 48% at 100% 70%, black, transparent),
-                radial-gradient(ellipse 34% 45% at 0% 35%, #0009, transparent);
-  }
-}
 .profile section { scroll-margin-top: 2rem; }
 .profile h2 { margin: 0 0 1.7rem; font: 500 1.75rem/1.2 $display; letter-spacing: -.035em; }
 .profile p { margin: 0 0 1.3rem; font-size: 1.05rem; color: #c8cbd0; }
@@ -277,12 +263,22 @@ button:disabled { cursor: default; color: $muted; }
 }
 @media (max-width: 760px) {
   .site-shell { width: 89%; }
-  .contact { font-size: .9rem; }
+  .contact { font-size: .9rem; width: fit-content; }
   .landing { padding: 1.8rem 0; align-items: start; min-height: auto; }
   .intro { display: block; }
+  .contact::before { inset: -2rem 0 0; }
+  .is-home .site-shell::before {
+    background: linear-gradient(transparent 15rem, #0b0a12d6 34rem);
+  }
   .intro p { margin: .15rem 0 0; }
   .viewer { margin-top: .35rem; }
-  .workspace { display: flex; flex-direction: column-reverse; padding-block: .75rem 1rem; }
+  .workspace {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-block: .75rem 1rem;
+    background: linear-gradient(#09090f8a, #09090fc7);
+  }
+  .workspace::after { background: linear-gradient(#09090f33, #09090fcc); }
   .viewer canvas { max-width: 360px; }
   .workspace::before {
     inset: 0 auto auto;
