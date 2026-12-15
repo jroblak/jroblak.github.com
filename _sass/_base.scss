@@ -80,20 +80,20 @@ img { max-width: 100%; height: auto; }
   align-items: center;
 }
 .hero h1 {
+  display: flex;
+  align-items: center;
+  gap: .27em;
   margin: 0;
   font: 720 clamp(2rem, 3.6vw, 3.55rem)/1 $sans;
   text-transform: uppercase;
   letter-spacing: -.048em;
   word-spacing: .04em;
 }
-.intro h1::before {
-  content: "";
-  display: inline-block;
-  width: .42em;
-  height: .72em;
-  margin-right: .29em;
-  transform: skewX(-14deg);
-  background: linear-gradient(90deg, $accent 0 54%, transparent 54% 69%, $accent 69%);
+.monogram {
+  flex: none;
+  width: auto;
+  height: .94em;
+  fill: $accent;
 }
 .intro p {
   margin: .38rem 0 0;

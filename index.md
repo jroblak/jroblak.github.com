@@ -9,7 +9,15 @@ description: Justin Oblak is Head of Global Infrastructure at Rippling. He lives
   <div class="landing">
     <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title">Justin Oblak</h1>
+        <h1 id="hero-title">
+          <svg class="monogram" viewBox="0 0 40 44.5" width="40" height="44.5" aria-hidden="true">
+            <path d="M0 10 20 0 28.5 4.25 8.5 14.25ZM11.5 15.75 31.5 5.75 40 10 20 20Z"/>
+            <path transform="matrix(1 .5 0 1 0 12)" d="M0 0H19V19L15 23H4L0 19V11H6V17H13V6H0Z"/>
+            <path transform="matrix(1 -.5 0 1 21 21.5)" fill-rule="evenodd" opacity=".85"
+              d="M3 0H16L19 3V20L16 23H3L0 20V3ZM6 6V17H13V6Z"/>
+          </svg>
+          Justin Oblak
+        </h1>
         <p>Head of Global Infrastructure at Rippling</p>
         <div class="contact">
           <a href="mailto:{{ site.email }}">Email</a>
