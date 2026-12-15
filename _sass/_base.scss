@@ -188,6 +188,7 @@ img { max-width: 100%; height: auto; }
   text-transform: uppercase;
 }
 .chapters span:first-child::after { content: "."; }
+.chapters button:not([aria-current]) span:last-child { visibility: hidden; }
 .chapters strong { color: #e9e6df; font-weight: 620; }
 .chapters [aria-current] strong, .chapters [aria-current] span:first-child { color: $accent; }
 .chapters button:hover, .chapters button:hover strong { color: $accent; }
