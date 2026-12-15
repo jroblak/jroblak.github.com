@@ -18,7 +18,6 @@ body {
 }
 .is-home {
   overflow-x: clip;
-  background: #100e14;
 }
 #ribbon, .is-home::before {
   position: fixed;
@@ -31,7 +30,7 @@ body {
 .is-home::before {
   content: "";
   background: url("../img/grain.svg");
-  opacity: .16;
+  opacity: .12;
 }
 #ribbon { z-index: -2; }
 ::selection { background: $accent; color: $paper; }
@@ -65,7 +64,7 @@ img { max-width: 100%; height: auto; }
   content: "";
   position: absolute;
   inset: 0 calc(50% - 50vw);
-  background: linear-gradient(transparent 54svh, #0b0a12d6 78svh);
+  background: linear-gradient(transparent 54svh, rgba($paper, .76) 78svh);
   z-index: -1;
 }
 .landing { display: grid; align-items: center; min-height: 100svh; padding: 3rem 0; }
@@ -95,10 +94,10 @@ img { max-width: 100%; height: auto; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #0b0a12;
-  box-shadow: 0 0 3rem 2rem #0b0a12;
+  background: $paper;
+  box-shadow: 0 0 3rem 2rem $paper;
   filter: blur(2rem);
-  opacity: .75;
+  opacity: .48;
   pointer-events: none;
 }
 .viewer { margin: clamp(1.5rem, 3.4vh, 2.75rem) 0 0; font-family: $mono; }
@@ -111,7 +110,7 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   margin-inline: -3%;
   padding: clamp(1.5rem, 4vh, 3rem) 3%;
-  background: linear-gradient(100deg, #07070ec9 20%, #09090f30 43%, #09090fb5 64%);
+  background: linear-gradient(100deg, #070a0cc9 20%, #090c0e30 43%, #090c0eb5 64%);
   box-shadow: inset 0 1px rgba(195, 242, 255, .06), 0 18px 45px -24px #0008;
 }
 .workspace::after {
@@ -119,7 +118,7 @@ img { max-width: 100%; height: auto; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, #07070eaa 38%, #09090f4d 75%);
+  background: linear-gradient(100deg, #070a0caa 38%, #090c0e4d 75%);
 }
 .resolved .workspace::after { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
@@ -268,7 +267,7 @@ button:disabled { cursor: default; color: $muted; }
   .intro { display: block; }
   .contact::before { inset: -2rem 0 0; }
   .is-home .site-shell::before {
-    background: linear-gradient(transparent 15rem, #0b0a12d6 34rem);
+    background: linear-gradient(transparent 15rem, rgba($paper, .76) 34rem);
   }
   .intro p { margin: .15rem 0 0; }
   .viewer { margin-top: .35rem; }
@@ -276,9 +275,9 @@ button:disabled { cursor: default; color: $muted; }
     display: flex;
     flex-direction: column-reverse;
     padding-block: .75rem 1rem;
-    background: linear-gradient(#09090f8a, #09090fc7);
+    background: linear-gradient(#090c0e8a, #090c0ec7);
   }
-  .workspace::after { background: linear-gradient(#09090f33, #09090fcc); }
+  .workspace::after { background: linear-gradient(#090c0e33, #090c0ecc); }
   .viewer canvas { max-width: 360px; }
   .workspace::before {
     inset: 0 auto auto;

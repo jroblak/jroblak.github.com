@@ -16,14 +16,14 @@
   const bell = x => x * x > 9 ? 0 : Math.exp(-x * x);
 
   function draw(time) {
-    const phase = time * Math.PI / 5;
-    const bend = .11 + .033 * Math.cos(phase);
-    const twist = .07 * Math.sin(phase);
-    const breadth = .164 + .036 * Math.cos(phase + 1);
+    const phase = time * Math.PI / 10;
+    const bend = .11 + .021 * Math.cos(phase);
+    const twist = .045 * Math.sin(phase);
+    const breadth = .164 + .025 * Math.cos(phase + 1);
     for (let i = 0; i < slices.length; i += 3) {
       const u = i / slices.length;
       const wave = Math.sin((u - .04 + twist) * Math.PI / .84);
-      slices[i] = .024 - bend * wave + .012 * Math.sin(8 * u + phase);
+      slices[i] = .024 - bend * wave + .009 * Math.sin(8 * u + phase);
       slices[i + 1] = breadth * wave;
       slices[i + 2] = .5 + .5 * bell((u - .49) * 2.8);
     }
@@ -38,13 +38,16 @@
         const size = Math.abs(span);
         const light = slices[i + 2];
         const face = bell((d - .47 * span) / (.014 + .48 * size));
-        const rim = bell((d + .15 * span) / (.009 + .105 * size)) * Math.min(1, size * 18);
-        const seam = bell(d / (.006 + .122 * size));
+        const rim = bell((d + .15 * span) / (.013 + .135 * size)) * Math.min(1, size * 18);
+        const seam = bell(d / (.009 + .14 * size));
         const glow = bell(d / (.049 + size));
 
-        pixels[p++] = 12 + light * (216 * face + 137 * seam + 28 * glow);
-        pixels[p++] = 11 + light * (44 * face + 92 * seam + 145 * rim + 7 * glow);
-        pixels[p++] = 17 + light * (16 * face + 54 * seam + 224 * rim + 9 * glow);
+        // A muted copper fold with a lighter amber edge.
+        const copper = 76 * face + 14 * glow;
+        const amber = 52 * seam + 54 * rim;
+        pixels[p++] = 12 + light * (copper + amber);
+        pixels[p++] = 15 + light * (.39 * copper + .67 * amber);
+        pixels[p++] = 17 + light * (.11 * copper + .36 * amber);
         pixels[p++] = 255;
       }
     }
